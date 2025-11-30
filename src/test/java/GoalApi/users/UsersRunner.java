@@ -1,4 +1,4 @@
-package examples.users;
+package GoalApi.users;
 
 import com.intuit.karate.junit5.Karate;
 
