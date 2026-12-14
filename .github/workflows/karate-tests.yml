@@ -1,0 +1,34 @@
+
+name: Karate API Automation
+
+on:
+  push:
+    branches:
+      - feature/SDLC-1
+  pull_request:
+    branches:
+      - feature/SDLC-1
+  workflow_dispatch:
+
+jobs:
+  karate-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Verify Java and Maven
+        run: |
+          java -version
+          mvn -version
+
+      - name: Run Karate Tests
+        run: mvn clean test
