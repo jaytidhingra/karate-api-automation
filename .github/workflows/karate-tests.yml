@@ -1,4 +1,4 @@
-name: Karate API Automation
+name: Karate API Automation Workflow
 
 on:
   push:
