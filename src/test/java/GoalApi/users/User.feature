@@ -7,6 +7,7 @@ Feature: Login
     * def email = 'jyoti' + timestamp + '@gmail.com'
     * print email
 
+#    Added a embedded expression
     And def payload =
     """
     {    "name": "Jyoti","email":"#(email)","password":"jyoti111" }
