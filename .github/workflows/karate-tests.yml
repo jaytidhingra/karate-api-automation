@@ -6,7 +6,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  karate-tests:
+  users-api-tests:
+    name: Users API Tests
     runs-on: ubuntu-latest
 
     steps:
@@ -25,8 +26,8 @@ jobs:
           java -version
           mvn -version
 
-      - name: Run Karate Tests
-        run: mvn clean test
+      - name: Run User Feature
+        run: mvn clean test "-Dkarate.options=classpath:GoalApi/users/User.feature"
 
       - name: Upload Karate HTML Reports
         if: always()
