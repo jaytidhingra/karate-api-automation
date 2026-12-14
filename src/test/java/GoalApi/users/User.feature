@@ -2,9 +2,14 @@ Feature: Login
 
   Scenario: register a user | positive
     Given url "https://goal-tracker-api.onrender.com/api/v1/auth/register"
+
+    * def timestamp = java.lang.System.currentTimeMillis()
+    * def email = 'jyoti' + timestamp + '@gmail.com'
+    * print email
+
     And def payload =
     """
-    {    "name": "Jyoti","email":"jyoti112550@gmail.com","password":"jyoti111" }
+    {    "name": "Jyoti","email":"#(email)","password":"jyoti111" }
     """
     And request payload
     When method post
