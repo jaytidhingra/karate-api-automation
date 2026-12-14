@@ -1,14 +1,25 @@
 Feature: Login
 
-  Scenario: positive
+  Scenario: register a user | positive
+    Given url "https://goal-tracker-api.onrender.com/api/v1/auth/register"
+    And def payload =
+    """
+    {    "name": "Jyoti","email":"jyoti112550@gmail.com","password":"jyoti111" }
+    """
+    And request payload
+    When method post
+    Then status 201
+    And  match response.user.name == "Jyoti"
+
+
+  Scenario:  Login | positive
 
     Given url "https://goal-tracker-api.onrender.com/api/v1/auth/login"
     And def payLoad =
-    """ { "email":"jyoti112@gmail.com",  "password":"jyoti111"}
+    """
+    { "email":"jyoti112@gmail.com",  "password":"jyoti111"}
     """
     And request payLoad
     When method post
-    Then match response.msg ==   "Successfully logged in"
-
-
-
+    Then status 200
+    And match response.msg ==   "Successfully logged in"

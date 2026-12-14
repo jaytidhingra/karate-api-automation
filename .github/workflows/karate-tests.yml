@@ -1,17 +1,13 @@
-
-name: Karate API Automation
+name: Karate API Automation Workflow
 
 on:
   push:
-    branches:
-      - feature/SDLC-1
   pull_request:
-    branches:
-      - feature/SDLC-1
   workflow_dispatch:
 
 jobs:
-  karate-tests:
+  users-api-tests:
+    name: Users API Tests
     runs-on: ubuntu-latest
 
     steps:
@@ -30,5 +26,14 @@ jobs:
           java -version
           mvn -version
 
-      - name: Run Karate Tests
-        run: mvn clean test
+      - name: Run User Feature
+        run: mvn clean test "-Dkarate.options=classpath:GoalApi/users/User.feature"
+
+      - name: Upload Karate HTML Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+            name: karate-html-reports
+            path: target/karate-reports/
+            if-no-files-found: warn
+            retention-days: 30
