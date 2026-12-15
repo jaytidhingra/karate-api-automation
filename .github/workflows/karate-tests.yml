@@ -37,3 +37,35 @@ jobs:
             path: target/karate-reports/
             if-no-files-found: warn
             retention-days: 30
+
+  Goal-api-tests:
+    name:  Goal API Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Verify Java and Maven
+        run: |
+          java -version
+          mvn -version
+
+      - name: Run Goal Feature
+        run: mvn clean test "-Dkarate.options=classpath:GoalApi/Goal/Goals.feature"
+
+      - name: Upload Karate HTML Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: goal-html-reports
+          path: target/karate-reports/
+          if-no-files-found: warn
+          retention-days: 30
