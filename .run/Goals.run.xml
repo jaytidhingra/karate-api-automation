@@ -13,7 +13,7 @@
             <list>
               <option value="test" />
               <option value="-Dkarate.env=local" />
-              <option value="-Dkarate.options=--tags @all classpath:GoalApi/Goal/Goals.feature" />
+              <option value="-Dkarate.options=--tags @smoke classpath:GoalApi/Goal/Goals.feature" />
             </list>
           </option>
           <option name="multimoduleDir" />
