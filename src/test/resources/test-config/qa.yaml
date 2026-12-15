@@ -1,0 +1,7 @@
+apis:
+  goal_tracker:
+    baseUrl: 'https://goal-tracker-api.onrender.com'
+    login: '/api/v1/auth/login'
+    register: '/api/v1/auth/register'
+    goals: '/api/v1/goals'
+    users: '/api/v1/users'

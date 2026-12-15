@@ -1,14 +1,28 @@
+
 name: Karate API Automation Workflow
 
 on:
   push:
   pull_request:
+
   workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Select environment to execute Karate tests'
+        required: true
+        type: choice
+        default: local
+        options:
+          - local
+          - itg
 
 jobs:
   users-api-tests:
     name: Users API Tests
     runs-on: ubuntu-latest
+
+    env:
+      KARATE_ENV: ${{ inputs.environment || 'local' }}
 
     steps:
       - name: Checkout Repository
@@ -27,20 +41,23 @@ jobs:
           mvn -version
 
       - name: Run User Feature
-        run: mvn clean test "-Dkarate.options=classpath:GoalApi/users/User.feature"
+        run: mvn clean test -Dkarate.env=${{ env.KARATE_ENV }} "-Dkarate.options=classpath:GoalApi/users/User.feature"
 
       - name: Upload Karate HTML Reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-            name: users-html-reports
-            path: target/karate-reports/
-            if-no-files-found: warn
-            retention-days: 30
+          name: users-html-reports
+          path: target/karate-reports/
+          if-no-files-found: warn
+          retention-days: 30
 
   Goal-api-tests:
-    name:  Goal API Tests
+    name: Goal API Tests
     runs-on: ubuntu-latest
+
+    env:
+      KARATE_ENV: ${{ inputs.environment || 'local' }}
 
     steps:
       - name: Checkout Repository
@@ -59,7 +76,7 @@ jobs:
           mvn -version
 
       - name: Run Goal Feature
-        run: mvn clean test "-Dkarate.options=classpath:GoalApi/Goal/Goals.feature"
+        run: mvn clean test -Dkarate.env=${{ env.KARATE_ENV }} "-Dkarate.options=classpath:GoalApi/Goal/Goals.feature"
 
       - name: Upload Karate HTML Reports
         if: always()

@@ -1,7 +1,8 @@
 Feature: Login
 
   Scenario: register a user | positive
-    Given url "https://goal-tracker-api.onrender.com/api/v1/auth/register"
+    Given url apis.goal_tracker.baseUrl
+    And path apis.goal_tracker.register
 
     * def timestamp = java.lang.System.currentTimeMillis()
     * def email = 'jyoti' + timestamp + '@gmail.com'

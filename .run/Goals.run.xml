@@ -1,5 +1,5 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="karate-template [test...]" type="MavenRunConfiguration" factoryName="Maven" nameIsGenerated="true">
+  <configuration default="false" name="Goals" type="MavenRunConfiguration" factoryName="Maven">
     <MavenSettings>
       <option name="myGeneralSettings" />
       <option name="myRunnerSettings" />
@@ -12,7 +12,8 @@
           <option name="goals">
             <list>
               <option value="test" />
-              <option value="-Dkarate.options=classpath:GoalApi/users/User.feature" />
+              <option value="-Dkarate.env=local" />
+              <option value="-Dkarate.options=classpath:GoalApi/Goal/Goals.feature" />
             </list>
           </option>
           <option name="multimoduleDir" />
