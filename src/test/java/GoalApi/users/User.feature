@@ -1,5 +1,6 @@
 Feature: Login
 
+  @all
   Scenario: register a user | positive
     Given url apis.goal_tracker.baseUrl
     And path apis.goal_tracker.register
@@ -18,7 +19,7 @@ Feature: Login
     Then status 201
     And  match response.user.name == "Jyoti"
 
-
+  @all
   Scenario:  Login | positive
 
     Given url "https://goal-tracker-api.onrender.com/api/v1/auth/login"
