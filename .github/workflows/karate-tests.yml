@@ -39,7 +39,7 @@ jobs:
             retention-days: 30
 
   Goal-api-tests:
-    name: Users API Tests
+    name:  Goal API Tests
     runs-on: ubuntu-latest
 
     steps:
