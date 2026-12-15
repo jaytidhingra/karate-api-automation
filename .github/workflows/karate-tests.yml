@@ -1,4 +1,3 @@
-
 name: Karate API Automation Workflow
 
 on:
@@ -8,13 +7,23 @@ on:
   workflow_dispatch:
     inputs:
       environment:
-        description: 'Select environment to execute Karate tests'
+        description: 'Select environment'
         required: true
         type: choice
         default: local
         options:
           - local
           - itg
+
+      tags:
+        description: 'Enter Karate tag (e.g. @all, @smoke, @regression)'
+        required: true
+        type: string
+        default: '@all'
+        options:
+          - all
+          - smoke
+          - regression
 
 jobs:
   users-api-tests:
@@ -23,6 +32,7 @@ jobs:
 
     env:
       KARATE_ENV: ${{ inputs.environment || 'local' }}
+      KARATE_TAGS: ${{ inputs.tags || '@all' }}
 
     steps:
       - name: Checkout Repository
@@ -41,7 +51,10 @@ jobs:
           mvn -version
 
       - name: Run User Feature
-        run: mvn clean test -Dkarate.env=${{ env.KARATE_ENV }} "-Dkarate.options=classpath:GoalApi/users/User.feature"
+        run: |
+          mvn clean test \
+            "-Dkarate.env=$KARATE_ENV" \
+            "-Dkarate.options=--tags $KARATE_TAGS classpath:GoalApi/users/User.feature"
 
       - name: Upload Karate HTML Reports
         if: always()
@@ -58,6 +71,7 @@ jobs:
 
     env:
       KARATE_ENV: ${{ inputs.environment || 'local' }}
+      KARATE_TAGS: ${{ inputs.tags || '@all' }}
 
     steps:
       - name: Checkout Repository
@@ -76,7 +90,10 @@ jobs:
           mvn -version
 
       - name: Run Goal Feature
-        run: mvn clean test -Dkarate.env=${{ env.KARATE_ENV }} "-Dkarate.options=classpath:GoalApi/Goal/Goals.feature"
+        run: |
+          mvn clean test \
+            "-Dkarate.env=$KARATE_ENV" \
+            "-Dkarate.options=--tags $KARATE_TAGS classpath:GoalApi/Goal/Goals.feature"
 
       - name: Upload Karate HTML Reports
         if: always()

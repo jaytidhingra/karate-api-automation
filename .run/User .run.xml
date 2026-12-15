@@ -13,7 +13,9 @@
             <list>
               <option value="test" />
               <option value="-Dkarate.env=local" />
-              <option value="-Dkarate.options=classpath:GoalApi/users/User.feature" />
+              <option value="-Dkarate.options=--tags" />
+              <option value="@all" />
+              <option value="classpath:GoalApi/users/User.feature" />
             </list>
           </option>
           <option name="multimoduleDir" />
